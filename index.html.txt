@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Муринский Переводчик</title>
+</head>
+<body>
+
+<h1>Русский → Муринский</h1>
+
+<textarea id="input" rows="5" cols="40"></textarea>
+<br>
+<button onclick="translateText()">Перевести</button>
+
+<h2>Результат:</h2>
+<p id="output"></p>
+
+<script>
+function translateText() {
+let text = document.getElementById("input").value;
+
+let dictionary = {
+"я": "ч",
+"ты": "т",
+"кто": "кьо",
+"что": "чьо",
+"уже": "уде",
+"батя": "батч",
+"дед": "дод",
+"жена": "жинка"
+};
+
+let words = text.toLowerCase().split(" ");
+
+let result = words.map(word => {
+return dictionary[word] || word + "ность";
+});
+
+document.getElementById("output").innerText = result.join(" ");
+}
+</script>
+
+</body>
+</html>
